@@ -1,23 +1,38 @@
-# Agent Review
+# Review Handoff
 
-Review code in VS Code like a pull request, then hand the review to your coding agent.
+Review code like a pull request, right in VS Code. Then hand the review to your AI coding agent in one copy.
 
-- Comment on any line: a normal file, your uncommitted changes, or an old commit opened from the Source Control Graph.
-- Each comment remembers the file, the lines, which version of the code it was on (working tree, staged, or a commit) and the code itself.
-- Click **Copy** and paste into Claude Code, Codex or any agent. It gets every comment with its exact code reference.
+![Review Handoff in VS Code](images/screenshot.png)
 
-Comments are private: they live in VS Code's own storage, never in your repo, and stay until you delete them.
+## Why
 
-## Use it
+Telling an agent *which* code you mean is slow: "the function in math.ts, no, the old version…".
+Review Handoff lets you click a line, write a comment, and copy every comment with its exact code.
 
-1. Open a file or a diff. Hover a line and click the **+** in the gutter (drag over the gutter for several lines).
-2. Type your comment and press **Save**.
-3. Click the **Copy** icon in the Comments panel header or the Source Control header.
+## Features
+
+- **Comment anywhere.** Any file, your uncommitted changes, or an old commit opened from the Source Control Graph.
+- **Exact references.** Each comment keeps its file, lines, version (working tree, staged, or commit) and the code itself.
+- **One-click copy.** Paste into Claude Code, Codex, Cursor or any chat.
+- **Private.** Comments live in VS Code's storage, never in your repo.
+- **Zero setup.** No account, no network, no dependencies.
+
+## How to use
+
+1. Hover a line and click **+** in the gutter. Drag down the gutter to select several lines.
+2. Write your comment and click **Save**.
+3. Click **Copy** (📋) in the Comments panel or Source Control header.
 4. Paste into your agent.
 
-The Comments tab shows how many comments you have. Delete one with the trash icon on its thread, or all of them with the trash icon in the Comments panel header.
+| Button | Where | Does |
+|---|---|---|
+| 📋 Copy | Comments panel, Source Control | Copies all comments in this folder |
+| 🗑 Delete all | Comments panel, Source Control | Deletes all comments in this folder (asks first) |
+| 🗑 Delete | On a comment | Deletes that comment |
 
-## What gets copied
+The Comments tab shows how many comments you have.
+
+## What your agent gets
 
 ````
 Code review comments (2). Each has the file:line, the version of the code it was written on, the code, and my comment.
@@ -34,22 +49,22 @@ This needs a unit test.
 ```typescript
   if (a == null) return 0;
 ```
-Silently returning 0 hides bugs. Throw an error instead.
+Returning 0 hides bugs. Throw an error instead.
 ````
 
-The code snippet is there on purpose: line numbers move as you edit, and the snippet lets the agent find the right code anyway.
+Line numbers shift as you edit. The code snippet lets the agent find the right lines anyway.
 
-## Notes
+Needs VS Code 1.100 or newer.
 
-- "Copy" and "Delete all" cover the folder open in the current window.
-- Comments on your working file stay on their original line number when you edit the file above them.
-- No dependencies, no webview, no network. Built only on VS Code's Comments API.
-
-## Develop
-
-Open this folder in VS Code and press F5, or:
+## Development
 
 ```sh
-code --extensionDevelopmentPath="$PWD" /path/to/some/repo
-npx @vscode/vsce package   # builds the .vsix
+git clone https://github.com/mohamedmagdy17593/review-handoff
+cd review-handoff
+code .                     # press F5 to try it
+npx @vscode/vsce package   # build a .vsix
 ```
+
+## License
+
+[MIT](LICENSE)

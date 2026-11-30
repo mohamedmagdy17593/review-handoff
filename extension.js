@@ -1,14 +1,14 @@
-// Agent Review: comment on any code (files, uncommitted diffs, old commits) and
+// Review Handoff: comment on any code (files, uncommitted diffs, old commits) and
 // copy every comment with its code reference for a coding agent.
 // Built only on VS Code's Comments API, globalState and the clipboard.
 const vscode = require('vscode');
 const path = require('path');
 
-const KEY = 'agentReview.threads';
+const KEY = 'reviewHandoff.threads';
 const IGNORED_SCHEMES = new Set(['comment', 'output']); // the comment box and output panel are editors too
 
 exports.activate = (context) => {
-  const controller = vscode.comments.createCommentController('agent-review', 'Agent Review');
+  const controller = vscode.comments.createCommentController('review-handoff', 'Review Handoff');
   controller.options = { placeHolder: 'Comment for the agent…', prompt: 'Add a review comment' };
   controller.commentingRangeProvider = {
     provideCommentingRanges: (doc) =>
@@ -45,7 +45,7 @@ exports.activate = (context) => {
 
   const command = (id, fn) => context.subscriptions.push(vscode.commands.registerCommand(id, fn));
 
-  command('agentReview.save', async ({ thread, text }) => {
+  command('reviewHandoff.save', async ({ thread, text }) => {
     if (!text.trim()) return;
     const records = load();
     let record = records.find((r) => r.id === thread.contextValue);
@@ -61,13 +61,13 @@ exports.activate = (context) => {
     show(thread, record);
   });
 
-  command('agentReview.deleteThread', async (thread) => {
+  command('reviewHandoff.deleteThread', async (thread) => {
     await store(load().filter((r) => r.id !== thread.contextValue));
     live.delete(thread.contextValue);
     thread.dispose();
   });
 
-  command('agentReview.copyAll', async () => {
+  command('reviewHandoff.copyAll', async () => {
     const records = load().filter(inWorkspace);
     if (!records.length) {
       vscode.window.showInformationMessage('No review comments to copy.');
@@ -77,7 +77,7 @@ exports.activate = (context) => {
     vscode.window.showInformationMessage(`Copied ${records.length} review comment${records.length > 1 ? 's' : ''}.`);
   });
 
-  command('agentReview.clearAll', async () => {
+  command('reviewHandoff.clearAll', async () => {
     const records = load().filter(inWorkspace);
     if (!records.length) {
       vscode.window.showInformationMessage('No review comments to delete.');
