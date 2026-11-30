@@ -3,7 +3,7 @@
   "displayName": "Review Handoff",
   "description": "Review code like a pull request, right in VS Code, then copy every comment with its code to hand to your AI coding agent.",
   "version": "0.4.0",
-  "publisher": "local",
+  "publisher": "mohamedmagdy",
   "license": "MIT",
   "icon": "images/icon.png",
   "galleryBanner": { "color": "#EA580C", "theme": "dark" },
