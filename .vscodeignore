@@ -1,0 +1,4 @@
+.claude/**
+.gitignore
+images/icon.svg
+*.vsix
