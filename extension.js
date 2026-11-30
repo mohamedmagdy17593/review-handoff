@@ -152,7 +152,9 @@ function format(records) {
     a.root.localeCompare(b.root) || a.path.localeCompare(b.path) || a.version.localeCompare(b.version) || a.start - b.start);
   const items = sorted.map((r, i) => {
     const where = (multiRepo ? `${path.basename(r.root)}/` : '') + `${r.path}:${lines(r)}`;
-    return `${i + 1}. ${where} (${r.version})\n\`\`\`${r.lang}\n${r.code}\n\`\`\`\n${r.comments.join('\n\n')}`;
+    // Fence must be longer than any backtick run in the code, or the code could break out of it.
+    const fence = '`'.repeat(Math.max(3, ...(r.code.match(/`+/g) ?? []).map((run) => run.length + 1)));
+    return `${i + 1}. ${where} (${r.version})\n${fence}${r.lang}\n${r.code}\n${fence}\n${r.comments.join('\n\n')}`;
   });
   return `Code review comments (${records.length}). Each has the file:line, the version of the code it was written on, the code, and my comment.\n\n${items.join('\n\n')}\n`;
 }
