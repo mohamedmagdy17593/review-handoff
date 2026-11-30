@@ -1,0 +1,86 @@
+{
+  "name": "agent-review",
+  "displayName": "Agent Review",
+  "description": "Comment on any code or diff, then copy all comments with code references for your coding agent.",
+  "publisher": "local",
+  "version": "0.3.0",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "agentReview.save",
+        "title": "Save"
+      },
+      {
+        "command": "agentReview.deleteThread",
+        "title": "Delete Comment",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "agentReview.copyAll",
+        "title": "Agent Review: Copy All Comments",
+        "icon": "$(copy)"
+      },
+      {
+        "command": "agentReview.clearAll",
+        "title": "Agent Review: Delete All Comments",
+        "icon": "$(trash)"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "agentReview.save",
+          "when": "false"
+        },
+        {
+          "command": "agentReview.deleteThread",
+          "when": "false"
+        }
+      ],
+      "comments/commentThread/context": [
+        {
+          "command": "agentReview.save",
+          "group": "inline",
+          "when": "commentController == agent-review"
+        }
+      ],
+      "comments/commentThread/title": [
+        {
+          "command": "agentReview.deleteThread",
+          "group": "navigation",
+          "when": "commentController == agent-review && !commentThreadIsEmpty"
+        }
+      ],
+      "scm/title": [
+        {
+          "command": "agentReview.copyAll",
+          "group": "navigation"
+        },
+        {
+          "command": "agentReview.clearAll",
+          "group": "navigation"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "agentReview.copyAll",
+          "group": "navigation",
+          "when": "view == workbench.panel.comments"
+        },
+        {
+          "command": "agentReview.clearAll",
+          "group": "navigation",
+          "when": "view == workbench.panel.comments"
+        }
+      ]
+    }
+  }
+}
