@@ -1,38 +1,23 @@
 # Review Handoff
 
-Review code like a pull request, right in VS Code. Then hand the review to your AI coding agent in one copy.
+Leave review comments on code in VS Code, then copy them all at once for Claude Code, Codex, Cursor or any other agent.
 
 ![Review Handoff in VS Code](images/screenshot.png)
 
-## Why
+Each comment is copied with its file, lines, the version of the code it was written on, and the code itself, so the agent knows exactly which lines you meant.
 
-Telling an agent *which* code you mean is slow: "the function in math.ts, no, the old version…".
-Review Handoff lets you click a line, write a comment, and copy every comment with its exact code.
+## Usage
 
-## Features
-
-- **Comment anywhere.** Any file, your uncommitted changes, or an old commit opened from the Source Control Graph.
-- **Exact references.** Each comment keeps its file, lines, version (working tree, staged, or commit) and the code itself.
-- **One-click copy.** Paste into Claude Code, Codex, Cursor or any chat.
-- **Private.** Comments live in VS Code's storage, never in your repo.
-- **Zero setup.** No account, no network, no dependencies.
-
-## How to use
-
-1. Hover a line and click **+** in the gutter. Drag down the gutter to select several lines.
+1. Hover a line and click the **+** in the gutter. Drag along the gutter to cover several lines.
 2. Write your comment and click **Save**.
-3. Click **Copy** (📋) in the Comments panel or Source Control header.
+3. Click the copy icon at the top of the Comments panel or the Source Control view (or run **Review Handoff: Copy All Comments**).
 4. Paste into your agent.
 
-| Button | Where | Does |
-|---|---|---|
-| 📋 Copy | Comments panel, Source Control | Copies all comments in this folder |
-| 🗑 Delete all | Comments panel, Source Control | Deletes all comments in this folder (asks first) |
-| 🗑 Delete | On a comment | Deletes that comment |
+This works on any file, on either side of an uncommitted diff, and on old versions of files opened from the Source Control Graph.
 
-The Comments tab shows how many comments you have.
+The trash icon on a thread deletes it. The one next to the copy icon deletes everything, after asking.
 
-## What your agent gets
+## What gets copied
 
 ````
 Code review comments (2). Each has the file:line, the version of the code it was written on, the code, and my comment.
@@ -52,16 +37,20 @@ This needs a unit test.
 Returning 0 hides bugs. Throw an error instead.
 ````
 
-Line numbers shift as you edit. The code snippet lets the agent find the right lines anyway.
+The version is `working tree`, `staged`, `HEAD <hash>` or `commit <hash>`. Line numbers go stale as you edit, which is why the code is included: the agent can still find the right spot.
 
-Needs VS Code 1.100 or newer.
+## Storage
+
+Comments are kept in VS Code's extension storage, not in your repo, and survive restarts. Copy and delete-all only touch comments for the folders open in the current window. Nothing goes over the network.
+
+Requires VS Code 1.100 or newer.
 
 ## Development
 
 ```sh
 git clone https://github.com/mohamedmagdy17593/review-handoff
 cd review-handoff
-code .                     # press F5 to try it
+code .                     # press F5 to run it in a new window
 npx @vscode/vsce package   # build a .vsix
 ```
 
